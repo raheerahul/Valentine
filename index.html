@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Proposal ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4e78, #ff85a2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+.card {
+    background: rgba(255,255,255,0.18);
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    animation: fadeIn 1s ease;
+}
+
+h1 { font-size: 26px; }
+p { font-size: 18px; margin: 20px 0; }
+
+input {
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    width: 80%;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 26px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ffe6ec;
+    color: #e91e63;
+    font-weight: bold;
+}
+
+.no {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    position: absolute;
+}
+
+.share {
+    background: #25D366;
+    color: white;
+}
+
+button:hover { transform: scale(1.1); }
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <h1 id="title">Hey Beautiful 💖</h1>
+    <p id="message">What’s your name?</p>
+    <input id="nameInput" placeholder="Enter your name">
+    <br><br>
+    <button class="yes" onclick="start()">Continue 💕</button>
+</div>
+
+<script>
+let girlName = "";
+let noCount = 0;
+
+const convince = [
+    "Don’t say no so easily 😢",
+    "My heart already chose you 💓",
+    "Smiling looks good on you 😊",
+    "Okay… my heart won’t stop loving you ❤️"
+];
+
+function start() {
+    girlName = document.getElementById("nameInput").value || "My Love";
+    document.getElementById("card").innerHTML = `
+        <h1>Will you be my Valentine, ${girlName}? 💖</h1>
+        <p id="message">Because every heartbeat whispers your name.</p>
+        <button class="yes" onclick="yesClicked()">Yes 💕</button>
+        <button class="no" id="noBtn" onclick="moveNo()">No 🙈</button>
+    `;
+}
+
+function yesClicked() {
+    document.getElementById("card").innerHTML = `
+        <h1>Thank You, ${girlName} ❤️</h1>
+        <p>
+        You are not just my Valentine,  
+        you are my favorite feeling,  
+        my safest place,  
+        and my forever.
+        </p>
+        <button class="share" onclick="share()">Share 💌</button>
+    `;
+}
+
+function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.top = Math.random() * 80 + "%";
+    noBtn.style.left = Math.random() * 80 + "%";
+
+    if (noCount < convince.length) {
+        document.getElementById("message").innerText =
+            convince[noCount] + " " + girlName;
+        noCount++;
+    }
+}
+
+function share() {
+    const text = `I just said YES ❤️\nWill you be my Valentine? 💕`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`);
+}
+
+/* Floating hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
